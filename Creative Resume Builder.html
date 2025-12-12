@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- saved from url=(0030)file:///C:/Users/Admin7/7.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Creative Resume Builder</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Poppins, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: #fff;
+    }
+
+    .container {
+        width: 90%;
+        max-width: 900px;
+        margin: auto;
+        padding: 20px;
+        margin-top: 30px;
+    }
+
+    .glass {
+        background: rgba(255, 255, 255, 0.13);
+        padding: 20px;
+        border-radius: 15px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        margin-bottom: 20px;
+    }
+
+    h2, h3 {
+        text-align: center;
+        color: #ffdd57;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input, textarea, select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0 18px 0;
+        border: none;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.8);
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        background: #ffdd57;
+        border-radius: 10px;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    #output {
+        background: white;
+        color: black;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .download-btn {
+        background: #00ffb3;
+        margin-top: 10px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="glass">
+        <h2>Creative Job Application Resume Builder</h2>
+
+        <label>Full Name *</label>
+        <input type="text" id="name" required="">
+
+        <label>Position Applied For *</label>
+        <input type="text" id="jobrole" required="">
+
+        <label>Email *</label>
+        <input type="email" id="email">
+
+        <label>Phone Number *</label>
+        <input type="text" id="phone">
+
+        <label>Career Objective *</label>
+        <textarea id="objective"></textarea>
+
+        <label>Technical Skills *</label>
+        <textarea id="skills"></textarea>
+
+        <label>Education *</label>
+        <textarea id="education"></textarea>
+
+        <label>Projects (At least 2 required) *</label>
+        <textarea id="projects"></textarea>
+
+        <label>Experience (If any)</label>
+        <textarea id="experience"></textarea>
+
+        <label>Certifications</label>
+        <textarea id="cert"></textarea>
+
+        <button onclick="generateResume()">Generate Resume</button>
+    </div>
+
+    <div class="glass">
+        <h3>Resume Output</h3>
+        <div id="output">
+        <h2>ranjitha</h2>
+        <p><b>Applied For:</b> Frontend Developer</p>
+        <p><b>Email:</b> ranjitha@gmail.com</p>
+        <p><b>Phone:</b> 9686768108</p>
+
+        <h3>Career Objective</h3>
+        <p>To obtain a responsible position as a Web Developer where I can apply my technical skills, creativity, and problem-solving abilities to build meaningful applications and grow professionally.
+</p>
+
+        <h3>Technical Skills</h3>
+        <p>C,HTML,CSS,JavaScript</p>
+
+        <h3>Education</h3>
+        <p>B.E. in Computer Science &amp; Engineering — JNNCE, Shivamogga
+PUC — Vision PU College,Banglore
+SSLC — St. Anne’s School,Haveri
+</p>
+
+        <h3>Projects</h3>
+        <p>NASA Workspace Project, Canteen Carmic Project  
+   </p>
+
+        <h3>Experience</h3>
+        <p>Fresher</p>
+
+        <h3>Certifications</h3>
+        <p>Completed Cyber security and Ethical hacking certificate
+Java programming language certificate</p>
+    </div>
+        <button class="download-btn" onclick="window.print()">Download / Print PDF</button>
+    </div>
+
+</div>
+
+<script>
+function generateResume() {
+    let data = {
+        name: document.getElementById("name").value,
+        jobrole: document.getElementById("jobrole").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        objective: document.getElementById("objective").value,
+        skills: document.getElementById("skills").value,
+        education: document.getElementById("education").value,
+        projects: document.getElementById("projects").value,
+        experience: document.getElementById("experience").value,
+        cert: document.getElementById("cert").value
+    };
+
+    document.getElementById("output").innerHTML = `
+        <h2>${data.name}</h2>
+        <p><b>Applied For:</b> ${data.jobrole}</p>
+        <p><b>Email:</b> ${data.email}</p>
+        <p><b>Phone:</b> ${data.phone}</p>
+
+        <h3>Career Objective</h3>
+        <p>${data.objective}</p>
+
+        <h3>Technical Skills</h3>
+        <p>${data.skills}</p>
+
+        <h3>Education</h3>
+        <p>${data.education}</p>
+
+        <h3>Projects</h3>
+        <p>${data.projects}</p>
+
+        <h3>Experience</h3>
+        <p>${data.experience || "Fresher"}</p>
+
+        <h3>Certifications</h3>
+        <p>${data.cert}</p>
+    `;
+}
+</script>
+
+
+
+</body></html>
